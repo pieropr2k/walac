@@ -57,6 +57,16 @@
   }
 }
 
+@layer components {
+  .hero-overlay { background: linear-gradient(180deg, rgba(10,40,44,.6) 0%, rgba(10,40,44,.92) 100%); }
+  @media (min-width: 1024px) {
+    .hero-overlay { background: linear-gradient(90deg, rgba(10,40,44,.93) 0%, rgba(10,40,44,.62) 55%, rgba(10,40,44,.35) 100%); }
+  }
+}
+
+@keyframes draw { from { stroke-dashoffset: 1; } }
+.draw-line { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 1s ease .9s backwards; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

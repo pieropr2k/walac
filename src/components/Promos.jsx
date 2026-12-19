@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button, Container, H2, Section } from './ui'
+import useToday from '../hooks/useToday'
 import { PROMOS, WA_PROMOS, waPromo } from '../data'
 
 const PRICE = 'S/. 120'
@@ -13,16 +13,6 @@ function Text({ text }) {
   const [a, b] = text.split(PRICE)
   if (b === undefined) return text
   return <>{a}<strong className="whitespace-nowrap rounded-md bg-brand-turquoise/25 px-1.5 py-0.5 font-extrabold text-ink">{PRICE}</strong>{b}</>
-}
-
-// Día de la semana actual en Lima (ej. "Lunes"), para resaltar la promoción de hoy.
-function useToday() {
-  const [today, setToday] = useState('')
-  useEffect(() => {
-    const d = new Date().toLocaleDateString('es-PE', { weekday: 'long', timeZone: 'America/Lima' })
-    setToday(d.charAt(0).toUpperCase() + d.slice(1))
-  }, [])
-  return today
 }
 
 const WaIcon = () => (

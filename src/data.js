@@ -95,3 +95,13 @@ export const SEDES = [
     dirUrl: 'https://www.google.com/maps/dir/?api=1&destination=-12.1018372,-77.0013577',
   },
 ]
+
+// Video de fondo del Hero (opcional). Déjalo vacío para usar solo el degradado.
+//  - video: ruta de un .mp4 en /public, ej. '/assets/hero/fondo.mp4'
+//  - webm: versión .webm opcional (más liviana), ej. '/assets/hero/fondo.webm'
+//  - poster: imagen que se ve mientras carga y si el visitante prefiere menos movimiento
+export const HERO_BG = {
+  video: '/assets/fondo.mp4',
+  webm: '/assets/fondo.webm',
+  poster: '/fondo.jpg',
+}

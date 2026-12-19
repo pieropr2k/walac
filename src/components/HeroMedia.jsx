@@ -1,14 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { HERO_MEDIA } from '../data'
 
-// Mascota por defecto. Si HERO_MEDIA trae video o embed, se muestra un marco de video
-// y la mascota pasa a ser una insignia en la esquina.
-const Mascot = ({ className = '' }) => (
-  <div className={`flex items-center justify-center rounded-3xl bg-white p-3 ${className}`}>
-    <img src="/assets/mascota-walac.jpg" alt="Mascota de Walac" width="673" height="673" fetchPriority="high" decoding="async" className="size-full object-contain" />
-  </div>
-)
-
 function VideoFrame({ video, poster, embed, title }) {
   const ref = useRef(null)
   const [playing, setPlaying] = useState(false)
@@ -62,14 +54,12 @@ function VideoFrame({ video, poster, embed, title }) {
           </>
         )}
       </div>
-      {/* Mascota como insignia */}
-      <Mascot className="absolute -bottom-5 -left-4 size-[84px] rotate-[-6deg] shadow-[0_10px_24px_rgba(0,0,0,.35)] lg:-left-8 lg:size-[108px]" />
     </div>
   )
 }
 
 export default function HeroMedia() {
   const { video, embed } = HERO_MEDIA
-  if (video || embed) return <VideoFrame {...HERO_MEDIA} />
-  return <Mascot className="size-[200px] lg:size-[420px] lg:rounded-[32px] lg:p-8" />
+  if (!video && !embed) return null
+  return <VideoFrame {...HERO_MEDIA} />
 }

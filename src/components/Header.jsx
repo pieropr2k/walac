@@ -67,11 +67,14 @@ export default function Header() {
       }`}
     >
       <Container className="flex h-[68px] items-center justify-between gap-3 !px-4 lg:h-[84px] lg:!px-5">
-        <Link to="/" aria-label="Veterinaria Walac, inicio" className="flex flex-col no-underline">
-          <span aria-hidden="true" className="font-display text-2xl font-extrabold leading-none text-brand-turquoise lg:text-[30px]">
-            wal<span className="text-brand-pink">a</span>c
+        <Link to="/" aria-label="Veterinaria Walac, inicio" className="flex items-center gap-1.5 no-underline lg:gap-2.5">
+          <img src="/assets/mascota-walac.jpg" alt="" width="673" height="673" className="size-12 shrink-0 object-contain mix-blend-multiply lg:size-[60px]" />
+          <span className="flex flex-col">
+            <span aria-hidden="true" className="font-display text-2xl font-extrabold leading-none text-brand-turquoise lg:text-[30px]">
+              wal<span className="text-brand-pink">a</span>c
+            </span>
+            <span className="text-[10px] font-bold tracking-[.08em] text-ink lg:text-[11px] lg:tracking-[.1em]">CLÍNICA VETERINARIA</span>
           </span>
-          <span className="text-[10px] font-bold tracking-[.08em] text-ink lg:text-[11px] lg:tracking-[.1em]">CLÍNICA VETERINARIA</span>
         </Link>
 
         {/* Escritorio */}
