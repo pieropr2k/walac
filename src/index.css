@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Colores de marca (design system "Walac"). Valores por confirmar con el manual de marca. */
+@theme {
+  --color-brand-pink: #EC2A8C;
+  --color-brand-turquoise: #2BAE9C;
+  --color-brand-sky: #B7E0E8;
+  --color-brand-violet: #6A2DB0;
+  --color-brand-blue: #3DB4F2;
+  --color-ink: #2B2B2B;
+  --color-teal-deep: #0F4C52;
+  --color-surface-soft: #F7F5FB;
+  --color-violet-tint: #F3EEFA;
+  --color-line: #E5E1EE;
+
+  --font-display: "Poppins", sans-serif;
+  --font-body: "Nunito", sans-serif;
+
+  --animate-up: up .7s ease both;
+  --animate-pulse-ring: pulse-ring 2s infinite;
+  --animate-pulse-wa: pulse-wa 2s infinite;
+
+  @keyframes up {
+    from { transform: translateY(16px); }
+    to { transform: none; }
+  }
+  @keyframes pulse-wa {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); }
+    70% { box-shadow: 0 0 0 18px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(43,174,156,.6); }
+    70% { box-shadow: 0 0 0 18px rgba(43,174,156,0); }
+    100% { box-shadow: 0 0 0 0 rgba(43,174,156,0); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  @media (min-width: 1024px) { html { scroll-padding-top: 84px; } }
+  body { font-family: var(--font-body); color: var(--color-ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--color-brand-violet); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+}
+
+@layer components {
+  .hero-bg {
+    background: linear-gradient(180deg, rgba(10,40,44,.35) 0%, rgba(10,40,44,.92) 100%), var(--color-teal-deep);
+  }
+  @media (min-width: 1024px) {
+    .hero-bg {
+      background: linear-gradient(90deg, rgba(10,40,44,.92) 0%, rgba(10,40,44,.55) 55%, rgba(10,40,44,.25) 100%), var(--color-teal-deep);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
