@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import WaIcon from './WaIcon'
 import { Button, Container } from './ui'
 import { LEGAL, MAPS_DIR, NAV, PHONE, WA_DEFAULT } from '../data'
 
@@ -30,7 +31,7 @@ const SOCIALS = [
   {
     name: 'WhatsApp', href: WA_DEFAULT, hover: 'hover:bg-brand-turquoise hover:text-ink',
     svg: (
-      <svg {...icon} fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.27-1.38A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.13 15.07l-.3-.18-3.13.82.84-3.05-.2-.31A8.1 8.1 0 0 1 12.04 3.8zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.15s.92 2.5 1.05 2.67c.13.17 1.8 2.86 4.45 3.9 2.2.87 2.65.7 3.12.65.48-.04 1.55-.63 1.77-1.24.22-.6.22-1.13.15-1.24-.06-.11-.24-.17-.5-.3-.26-.13-1.55-.77-1.79-.86-.24-.09-.41-.13-.59.13-.17.26-.68.86-.83 1.03-.15.17-.31.2-.57.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.31.39-.46.13-.15.17-.26.26-.44.09-.17.04-.33-.02-.46-.07-.13-.58-1.41-.8-1.93-.21-.5-.43-.43-.59-.44h-.5z" /></svg>
+      <WaIcon size={20} />
     ),
   },
 ]
@@ -89,11 +90,11 @@ export default function Footer() {
         <div>
           <Title>Contacto</Title>
           <address className="m-0 flex flex-col gap-2 not-italic">
-            <p className="m-0">WhatsApp: <a href={WA_DEFAULT} target="_blank" rel="noopener" className="font-bold text-white no-underline hover:underline">{PHONE}</a></p>
+            <p className="m-0 flex items-center gap-2"><WaIcon size={18} className="shrink-0 text-brand-turquoise" />WhatsApp: <a href={WA_DEFAULT} target="_blank" rel="noopener" className="font-bold text-white no-underline hover:underline">{PHONE}</a></p>
             <p className="m-0">{LEGAL.sedeSurco}</p>
-            <a href={MAPS_DIR} target="_blank" rel="noopener" className="font-bold text-brand-sky no-underline hover:underline">Cómo llegar →</a>
+            <a href={MAPS_DIR} target="_blank" rel="noopener" className="font-bold text-brand-sky no-underline hover:underline">Cómo llegar</a>
           </address>
-          <Button href={WA_DEFAULT} size="block" className="mt-4 max-w-[240px] !min-h-11 text-sm">Escríbenos por WhatsApp</Button>
+          <Button href={WA_DEFAULT} size="block" className="mt-4 max-w-[260px] !min-h-11 gap-2 text-sm"><WaIcon size={18} />Escríbenos por WhatsApp</Button>
         </div>
 
         {/* Legal */}
@@ -112,7 +113,7 @@ export default function Footer() {
       </Container>
 
       <div className="border-t border-white/15">
-        <Container className="flex flex-col gap-1 py-5 pb-24 text-[13px] text-white/75 lg:flex-row lg:items-center lg:justify-between lg:pb-5">
+        <Container className="flex flex-col gap-1 py-5 pb-24 text-[13px] text-white/75 lg:pb-5">
           <p className="m-0">© 2026 Veterinaria Walac · {LEGAL.razonSocial}</p>
           <p className="m-0">RUC {LEGAL.ruc} · {LEGAL.domicilioFiscal}</p>
         </Container>

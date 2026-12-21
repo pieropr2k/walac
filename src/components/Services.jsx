@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import WaIcon from './WaIcon'
 import { Container, H2, Section } from './ui'
 import ServiceArt from './ServiceArt'
 import { SERVICES, waService } from '../data'
 
-const WaIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.27-1.38A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.13 15.07l-.3-.18-3.13.82.84-3.05-.2-.31A8.1 8.1 0 0 1 12.04 3.8zm-3.2 4.2c-.17 0-.45.06-.69.32-.24.26-.9.88-.9 2.15s.92 2.5 1.05 2.67c.13.17 1.8 2.86 4.45 3.9 2.2.87 2.65.7 3.12.65.48-.04 1.55-.63 1.77-1.24.22-.6.22-1.13.15-1.24-.06-.11-.24-.17-.5-.3-.26-.13-1.55-.77-1.79-.86-.24-.09-.41-.13-.59.13-.17.26-.68.86-.83 1.03-.15.17-.31.2-.57.07-.26-.13-1.1-.4-2.1-1.29-.77-.69-1.3-1.54-1.45-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.31.39-.46.13-.15.17-.26.26-.44.09-.17.04-.33-.02-.46-.07-.13-.58-1.41-.8-1.93-.21-.5-.43-.43-.59-.44h-.5z" /></svg>
-)
+const Wa = () => <WaIcon size={20} />
 
 const Arrow = ({ d, ...props }) => (
   <button
@@ -119,7 +118,7 @@ export default function Services() {
             {SERVICES.map((s) => (
               <article
                 key={s.name}
-                className="group flex basis-[78%] shrink-0 grow-0 snap-start flex-col rounded-[22px] border border-line bg-white p-3 shadow-[0_4px_14px_rgba(0,0,0,.06)] transition duration-[250ms] hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(106,45,176,.16)] sm:basis-[46%] lg:basis-[calc(25%-15px)] lg:p-3.5"
+                className="group flex basis-[78%] shrink-0 grow-0 snap-start flex-col rounded-[22px] border border-line bg-white p-3 shadow-[0_4px_14px_rgba(0,0,0,.06)] transition duration-[250ms] hover:-translate-y-1 hover:border-brand-violet/40 hover:shadow-[0_14px_30px_rgba(106,45,176,.16)] sm:basis-[46%] lg:basis-[calc(25%-15px)] lg:p-3.5"
               >
                 <div className="relative mb-3.5 h-[150px] overflow-hidden rounded-[16px] lg:h-[170px]">
                   <ServiceArt name={s.name} className="size-full !rounded-none transition-transform duration-500 group-hover:scale-110" />
@@ -127,7 +126,7 @@ export default function Services() {
                     {s.tag}
                   </span>
                 </div>
-                <h3 className="mb-4 min-h-[2.6em] font-display text-lg font-bold leading-snug text-ink lg:text-xl">{s.name}</h3>
+                <h3 className="mb-4 flex min-h-[2.6em] items-center justify-center px-1 text-center font-display text-lg font-bold leading-snug text-ink lg:text-xl">{s.name}</h3>
                 <a
                   href={waService(s.name)}
                   target="_blank"
@@ -135,7 +134,7 @@ export default function Services() {
                   draggable="false"
                   className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-turquoise px-4 py-3 text-center text-base font-extrabold leading-tight text-ink no-underline transition duration-200 hover:shadow-[0_8px_20px_rgba(0,0,0,.18)] group-hover:-translate-y-0.5"
                 >
-                  <WaIcon />
+                  <Wa />
                   Consultar por WhatsApp
                 </a>
               </article>
