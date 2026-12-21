@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import WaIcon from './WaIcon'
 import { Button, Container, H2, Section } from './ui'
@@ -18,8 +19,39 @@ function Text({ text }) {
 
 const Wa = () => <WaIcon size={18} />
 
+const LAMINA = '/assets/promociones-del-mes.jpg'
+
+// Modal nativo (<dialog>): Esc, foco atrapado y fondo inerte vienen del navegador.
+function LaminaModal({ dialogRef }) {
+  const close = () => dialogRef.current?.close()
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-label="Lámina de promociones del mes"
+      onClick={(e) => { if (e.target === e.currentTarget) close() }}
+      onClose={() => document.body.classList.remove('overflow-hidden')}
+      className="m-auto max-h-[100svh] w-full max-w-none overflow-visible bg-transparent p-3 backdrop:bg-ink/80 backdrop:backdrop-blur-sm lg:p-6"
+    >
+      <div className="relative mx-auto w-fit max-w-full">
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Cerrar lámina"
+          className="absolute -top-2 -right-2 z-10 flex size-11 cursor-pointer items-center justify-center rounded-full border-0 bg-white text-ink shadow-[0_6px_18px_rgba(0,0,0,.35)] transition hover:scale-105 hover:bg-brand-pink hover:text-white lg:-top-3 lg:-right-3"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <img src={LAMINA} alt="Lámina Promociones del mes" className="block h-auto max-h-[88svh] w-auto max-w-full rounded-[20px] bg-white object-contain shadow-[0_20px_60px_rgba(0,0,0,.5)]" />
+      </div>
+    </dialog>
+  )
+}
+
 export default function Promos() {
   const today = useToday()
+  const dialogRef = useRef(null)
+  const openLamina = () => { document.body.classList.add('overflow-hidden'); dialogRef.current?.showModal() }
+  useEffect(() => () => document.body.classList.remove('overflow-hidden'), [])
   return (
     <Section id="promociones" bg="bg-surface-soft">
       <Container>
@@ -32,6 +64,7 @@ export default function Promos() {
 
         <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-14">
           <figure className="m-0 mb-6 lg:sticky lg:top-28 lg:mb-0">
+            <LaminaModal dialogRef={dialogRef} />
             <img
               src="/assets/promociones-del-mes.jpg"
               alt="Lámina Promociones del mes"
@@ -41,7 +74,7 @@ export default function Promos() {
               className="h-auto w-full rounded-[20px] shadow-[0_14px_40px_rgba(106,45,176,.18)] lg:rounded-3xl"
             />
             <figcaption className="mt-3 text-center text-sm">
-              <a href="/assets/promociones-del-mes.jpg" target="_blank" rel="noopener" className="font-bold text-brand-violet underline">Ver lámina completa</a>
+              <button type="button" onClick={openLamina} className="cursor-pointer border-0 bg-transparent p-0 text-sm font-bold text-brand-violet underline">Ver lámina completa</button>
             </figcaption>
           </figure>
 
